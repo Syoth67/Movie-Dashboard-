@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>CineScope — Movie Dashboard</title>
+  <meta name="description"
+    content="CineScope — Premium cinematic movie analytics dashboard with glassmorphism design, genre insights, box office trends." />
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F59E0B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='2' width='20' height='20' rx='2.18' ry='2.18'/><line x1='7' y1='2' x2='7' y2='22'/><line x1='17' y1='2' x2='17' y2='22'/><line x1='2' y1='12' x2='22' y2='12'/></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- CineScope Styles -->
+  <link rel="stylesheet" href="css/cinescope.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ═══════ SIDEBAR ═══════ -->
+    <nav id="sidebar" class="glass-panel" aria-label="Main navigation">
+      <div class="logo">
+        <div class="logo-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+            <line x1="7" y1="2" x2="7" y2="22" />
+            <line x1="17" y1="2" x2="17" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+          </svg>
+        </div>
+        <span class="logo-text">CINESCOPE</span>
+      </div>
+
+      <div id="nav-links">
+        <button class="glass-btn active" data-page="home" aria-label="Home">
+          <div class="nav-bar"></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="glass-btn" data-page="analytics" aria-label="Analytics">
+          <div class="nav-bar"></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" x2="18" y1="20" y2="10" />
+            <line x1="12" x2="12" y1="20" y2="4" />
+            <line x1="6" x2="6" y1="20" y2="14" />
+          </svg>
+          <span class="nav-label">Analytics</span>
+        </button>
+        <button class="glass-btn" data-page="trends" aria-label="Trends">
+          <div class="nav-bar"></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+            <polyline points="16 7 22 7 22 13" />
+          </svg>
+          <span class="nav-label">Trends</span>
+        </button>
+        <button class="glass-btn" data-page="boxoffice" aria-label="Box Office">
+          <div class="nav-bar"></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" x2="12" y1="2" y2="22" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span class="nav-label">Box Office</span>
+        </button>
+        <button class="glass-btn" data-page="insights" aria-label="Insights">
+          <div class="nav-bar"></div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+          </svg>
+          <span class="nav-label">Insights</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-text">
+          CineScope v2.0<br>
+          © 2026
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══════ MAIN CONTENT ═══════ -->
+    <main id="main">
+
+      <!-- ═══════ HOME PAGE ═══════ -->
+      <section id="page-home" class="page active">
+        <div class="page-header">
+          <div class="page-title">Platform Overview</div>
+          <div class="page-subtitle">SYSTEM STATUS: <span class="online">ONLINE</span> // DATA SYNCED // 24,680 FILMS
+            TRACKED</div>
+        </div>
+        <div class="grid-4" id="home-stats"></div>
+        <div class="section-title">Spotlight</div>
+        <div class="movies-grid" id="home-featured"></div>
+        <div class="section-title">Recent Additions</div>
+        <div class="glass-panel" style="border-radius:16px;overflow:hidden;" id="home-recent"></div>
+      </section>
+
+      <!-- ═══════ ANALYTICS PAGE ═══════ -->
+      <section id="page-analytics" class="page">
+        <div class="page-header">
+          <div class="page-title">Analytics</div>
+          <div class="page-subtitle">GENRE BREAKDOWN // RATINGS EVOLUTION // PERFORMANCE METRICS</div>
+        </div>
+        <div class="grid-4" id="analytics-stats"></div>
+        <div class="grid-2">
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:20px;">Genre Distribution</div>
+            <div class="chart-wrap"><canvas id="genreChart"></canvas></div>
+          </div>
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:20px;">Ratings Over Time</div>
+            <div class="chart-wrap"><canvas id="ratingsChart"></canvas></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:20px;">Revenue by Genre</div>
+            <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+          </div>
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:20px;">Release Trend</div>
+            <div class="chart-wrap"><canvas id="releaseChart"></canvas></div>
+          </div>
+        </div>
+        <div class="glass-panel" style="border-radius:16px;padding:24px;">
+          <div class="section-title" style="margin-bottom:20px;">Genre Performance Table</div>
+          <table class="data-table" id="genre-table">
+            <thead>
+              <tr>
+                <th>Genre</th>
+                <th>Films</th>
+                <th class="hide-mobile">Avg Rating</th>
+                <th>Share</th>
+                <th class="hide-mobile">Revenue</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══════ TRENDS PAGE ═══════ -->
+      <section id="page-trends" class="page">
+        <div class="page-header">
+          <div class="page-title">Trends</div>
+          <div class="page-subtitle">LIVE VELOCITY BOARD // WEEKLY MOMENTUM // GENRE HEATMAP</div>
+        </div>
+        <div class="grid-2">
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:4px;">Trending Movies</div>
+            <div id="trending-movies"></div>
+          </div>
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:16px;">Trending Genres</div>
+            <div id="trending-genres"></div>
+          </div>
+        </div>
+        <div class="glass-panel" style="border-radius:16px;padding:24px;">
+          <div class="section-title" style="margin-bottom:20px;">Weekly Momentum</div>
+          <div class="chart-wrap"><canvas id="momentumChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- ═══════ BOX OFFICE PAGE ═══════ -->
+      <section id="page-boxoffice" class="page">
+        <div class="page-header">
+          <div class="page-title">Box Office</div>
+          <div class="page-subtitle">GLOBAL RANKINGS // WEEKEND REVENUE // CUMULATIVE TOTALS</div>
+        </div>
+        <div class="grid-4" id="bo-stats"></div>
+        <div class="grid-2">
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:20px;">Weekend Performance</div>
+            <div class="chart-wrap"><canvas id="boBarChart"></canvas></div>
+          </div>
+          <div class="glass-panel" style="border-radius:16px;padding:24px;">
+            <div class="section-title" style="margin-bottom:20px;">Revenue Split</div>
+            <div class="chart-wrap"><canvas id="boSplitChart"></canvas></div>
+          </div>
+        </div>
+        <div class="glass-panel" style="border-radius:16px;padding:24px;">
+          <div class="section-title" style="margin-bottom:20px;">Current Rankings</div>
+          <table class="data-table" id="bo-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Film</th>
+                <th class="hide-mobile">Weekend</th>
+                <th>Total</th>
+                <th class="hide-mobile">Weeks</th>
+                <th class="hide-mobile">Chg</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ═══════ INSIGHTS PAGE ═══════ -->
+      <section id="page-insights" class="page">
+        <div class="page-header">
+          <div class="page-title">Insights</div>
+          <div class="page-subtitle">CURATED ANALYSIS // KEY FINDINGS // MARKET SIGNALS</div>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div>
+            <div class="section-title" style="margin-bottom:16px;">Analysis & Highlights</div>
+            <div class="grid-3" style="margin-bottom:0;" id="insights-cards"></div>
+          </div>
+          <div class="glass-panel" style="border-radius:16px;padding:24px;align-self:start;">
+            <div class="section-title" style="margin-bottom:20px;">Key Performance Stats</div>
+            <div id="insights-kpis"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- CineScope Dashboard Engine -->
+  <script src="js/cinescope.js"></script>
+</body>
+
+</html>
